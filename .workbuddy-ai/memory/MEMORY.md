@@ -14,3 +14,12 @@
 - 图标放在 `public/icons/`，地址用相对路径 `./icons/xxx.webp`。
   不要放回 `src/assets` 用 Vite 导入——构建 hash 变化会让 localStorage 里已存的地址失效。
 - 背景图 `src/assets/imgs/bg.jpg` 走 Vite 导入，属于构建产物，可接受 hash 变化。
+
+## 视觉风格
+
+- **对话框与右键菜单保留玻璃质感**（`.glass-strong` / `.glass-menu`），这是用户认可的。
+- **顶部设置按钮必须保持纯图标**：`Icon` 直接放在 `nav` 里，`text-white opacity-50`，
+  hover 旋转 + 提高不透明度。不要包 `<button>`、不要加任何背景圆盘/毛玻璃底盘——
+  2026-12-05 试过 6 种底盘方案（深玻璃、白玻璃、带高光描边等），用户全部否决。
+- 图标卡片（`WidgetsContainer`）与时钟（`DateView`）保持白底卡片 / 无边框白字，不要加玻璃。
+

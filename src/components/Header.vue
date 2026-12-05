@@ -5,17 +5,12 @@ import { settingsDialogVisible } from '@/store'
 
 <template>
   <nav class="flex h-10 items-center justify-end gap-2 px-4">
-    <button
-      type="button"
-      aria-label="设置"
-      class="glass-dark group flex size-8 cursor-pointer items-center justify-center rounded-full text-white/85 transition duration-200 hover:text-white active:scale-95"
+    <Icon
+      ref="settingsRef"
+      class="cursor-pointer p-2 text-xl text-white opacity-50 transition duration-200 hover:rotate-60 hover:opacity-70"
+      icon="heroicons:cog-6-tooth-solid"
       @click="settingsDialogVisible = true"
-    >
-      <Icon
-        class="text-lg transition-transform duration-300 group-hover:rotate-60"
-        icon="heroicons:cog-6-tooth-solid"
-      />
-    </button>
+    />
   </nav>
 
   <SettingsDialog v-model="settingsDialogVisible" />
