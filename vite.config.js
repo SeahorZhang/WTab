@@ -47,9 +47,11 @@ export default defineConfig(({ mode }) => {
           globPatterns: ['**/*.{js,css,html,webp,png,jpg,jpeg,svg,ico}'],
           cleanupOutdatedCaches: true, // 清理过期缓存
           runtimeCaching: [
+            // 图标为不可变资源（URL 指向固定提交内容），命中缓存后直接返回，无需等待网络
             getCache({
               pattern: /^https:\/\/raw\.githubusercontent\.com\/.*\.(?:png|jpe?g|webp|svg)$/i,
-              name: 'remote-images-cache',
+              name: 'remote-icons-cache',
+              handler: 'CacheFirst',
             }),
             getCache({
               pattern: /\.(?:png|jpe?g|webp|svg)$/i,

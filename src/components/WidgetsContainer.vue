@@ -59,10 +59,13 @@ const autoTextSize = computed(() => {
   >
     <div
       :title="name"
-      class="flex size-full flex-col items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-white"
+      class="relative flex size-full flex-col items-center justify-center overflow-hidden rounded-lg bg-white ring-1 ring-white"
     >
-      <Image v-if="icon" class="size-full" :src="icon" :alt="name" />
-      <span v-else :style="autoTextSize">
+      <!-- 图片异步加载，未就绪时先用标题占位，保证图标位首帧即可见 -->
+      <Image v-if="icon" class="size-full" :src="icon" :alt="name">
+        <span :style="autoTextSize" class="px-1 text-center leading-tight">{{ name }}</span>
+      </Image>
+      <span v-else :style="autoTextSize" class="px-1 text-center leading-tight">
         {{ name }}
       </span>
     </div>

@@ -24,13 +24,38 @@ export const contextmenuData = ref<ContextmenuTs>({
 
 
 const LS_KEYS = {
-  LAYOUT: 'w-tab_layout'
+  LAYOUT: 'w-tab_layout',
 }
 
 // 保存数据到localStorage
 const saveToStorage = useDebounceFn((key: string, data) => {
   localStorage.setItem(key, JSON.stringify(data))
 }, 300, { maxWait: 1000 })
+
+/**
+ * 图标预加载池
+ *
+ * 保留 Image 实例引用，避免对象被 GC 回收后请求被取消。
+ */
+const preloadingPool = new Set<HTMLImageElement>()
+
+/**
+ * 尽早发起图标请求
+ *
+ * 图标的展示不依赖图片本身：卡片与占位文字在首帧就会渲染，
+ * 这里只是把网络请求提前到组件挂载之前，缩短图片到位的时间。
+ */
+export function preloadIcons(urls: (string | undefined)[]) {
+  for (const url of urls) {
+    if (!url) continue
+
+    const img = new Image()
+    img.decoding = 'async'
+    img.onload = img.onerror = () => preloadingPool.delete(img)
+    preloadingPool.add(img)
+    img.src = url
+  }
+}
 
 /**
  * 保存整个布局
@@ -46,12 +71,19 @@ export function saveLayout(icons: Widget[]) {
 export function initLayout() {
   const data = localStorage.getItem(LS_KEYS.LAYOUT) || null
   if (data) {
-    layout.value = JSON.parse(data)
-    return
+    try {
+      layout.value = JSON.parse(data) as Widget[]
+    } catch {
+      localStorage.removeItem(LS_KEYS.LAYOUT)
+    }
   }
 
-  saveToStorage(LS_KEYS.LAYOUT, baseLayout)
-  layout.value = baseLayout
+  if (!layout.value) {
+    saveToStorage(LS_KEYS.LAYOUT, baseLayout)
+    layout.value = baseLayout
+  }
+
+  preloadIcons(layout.value.map((item: Widget) => item.icon))
 }
 
 /**

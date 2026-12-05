@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { src, alt } = defineProps({
+const props = defineProps({
   src: {
     type: String,
     default: '',
@@ -7,62 +7,76 @@ const { src, alt } = defineProps({
   alt: String,
 })
 
-const imgRef = ref()
+const imgRef = ref<HTMLImageElement>()
 defineExpose({ imgRef })
 
-const isLoading = ref(true)
+/** 图片是否已完成解码，未完成时展示占位内容 */
+const isLoaded = ref(false)
 const hasLoadError = ref(false)
-const imageSrc = ref('')
 
-const handleLoad = () => {
-  isLoading.value = false
+function markLoaded() {
+  isLoaded.value = true
   hasLoadError.value = false
 }
-const handleError = () => {
-  isLoading.value = false
+
+function markError() {
+  isLoaded.value = false
   hasLoadError.value = true
 }
 
-const loadImage = () => {
-  // reset status
-  isLoading.value = true
+function reset() {
+  isLoaded.value = false
   hasLoadError.value = false
-  imageSrc.value = src
 }
 
-watch(() => src, loadImage)
+/**
+ * 命中浏览器缓存时 load 事件可能早于监听器绑定，需要主动同步一次状态
+ */
+function syncFromElement() {
+  const el = imgRef.value
+  if (!el || !el.complete) return
+  if (el.naturalWidth > 0) markLoaded()
+  else markError()
+}
 
-onMounted(loadImage)
+watch(
+  () => props.src,
+  () => {
+    reset()
+    nextTick(syncFromElement)
+  },
+)
+
+onMounted(() => {
+  syncFromElement()
+})
 </script>
 
 <template>
-  <div class="relative inline-block overflow-hidden bg-gray-100 text-gray-300">
-    <div
-      v-if="hasLoadError"
-      class="absolute top-0 bottom-0 flex size-full flex-col items-center justify-center"
-    >
-      <Icon class="text-3xl" icon="tabler:photo-x" />
+  <div class="relative inline-block size-full overflow-hidden">
+    <img
+      v-if="src && !hasLoadError"
+      ref="imgRef"
+      :src="src"
+      @load="markLoaded"
+      @error="markError"
+      class="absolute inset-0 block size-full transition-opacity duration-200 ease-out"
+      :class="isLoaded ? 'opacity-100' : 'opacity-0'"
+      draggable="false"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      :alt="alt"
+    />
+
+    <!-- 占位层：图片未就绪时立即可见，保证图标位在首帧就有内容 -->
+    <div v-if="!isLoaded" class="absolute inset-0 flex items-center justify-center">
+      <slot>
+        <Icon
+          :icon="hasLoadError ? 'tabler:photo-x' : 'tabler:photo'"
+          class="text-3xl text-gray-300"
+        />
+      </slot>
     </div>
-
-    <template v-else>
-      <img
-        v-if="imageSrc !== undefined"
-        :src="imageSrc"
-        @load="handleLoad"
-        @error="handleError"
-        class="block size-full"
-        draggable="false"
-        loading="lazy"
-        decoding="async"
-        :alt="alt"
-      />
-
-      <div
-        v-if="isLoading"
-        class="absolute top-0 bottom-0 flex size-full flex-col items-center justify-center"
-      >
-        <Icon class="animate-spin text-3xl" icon="tabler:loader-2" />
-      </div>
-    </template>
   </div>
 </template>
