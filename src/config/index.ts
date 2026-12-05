@@ -14,8 +14,55 @@ export const appConfig = {
 }
 export type AppConfig = typeof appConfig
 
-export const iconBaseUrl =
-  'https://raw.githubusercontent.com/SeahorZhang/WTab/refs/heads/main/src/assets/imgs/icons/'
+/**
+ * 内置图标目录
+ *
+ * 图标放在 public/icons 下，构建后原样拷贝到产物根目录，因此地址是一个
+ * 稳定的相对路径，不会随构建 hash 变化，也不受网络环境影响。
+ */
+export const iconBaseUrl = './icons/'
+
+/** 内置图标文件名清单，用于把历史远程地址回迁到本地 */
+const localIconFiles = [
+  'V2EX.webp',
+  'NAS.webp',
+  'youminxingkong.webp',
+  'bilibili.webp',
+  'qBittorrent.webp',
+  'MoviePilot.png',
+  'GitHub.webp',
+  'M-Team.webp',
+  'ChatGPT.webp',
+  'Emby.webp',
+]
+
+const localIconSet = new Set(localIconFiles)
+
+/** 历史版本使用过的远程图标域名 */
+const legacyIconHosts = ['raw.githubusercontent.com', 'cdn.jsdelivr.net']
+
+/**
+ * 把历史遗留的远程图标地址还原成本地路径
+ *
+ * 老数据把内置图标存成了 raw.githubusercontent.com 的地址，且该路径在仓库中
+ * 已不存在（404）。这里按文件名映射回 public/icons，避免用户升级后图标全部丢失。
+ */
+export function resolveIconUrl(icon: string): string {
+  if (!icon) return icon
+
+  const fileName = icon.split('?')[0].split('/').pop() ?? ''
+  if (!localIconSet.has(fileName)) return icon
+
+  try {
+    const { hostname } = new URL(icon, window.location.href)
+    const isLegacy = legacyIconHosts.some(
+      (host) => hostname === host || hostname.endsWith(`.${host}`),
+    )
+    return isLegacy ? iconBaseUrl + fileName : icon
+  } catch {
+    return icon
+  }
+}
 
 const widget = {
   icon: '',

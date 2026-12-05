@@ -22,7 +22,7 @@ const socialLinks = [
 
 <template>
   <div class="space-y-6">
-    <div class="rounded-2xl bg-linear-to-br from-gray-50 to-gray-100 p-4 shadow-sm">
+    <div class="rounded-2xl bg-linear-to-br from-white/60 to-white/25 p-4 ring-1 ring-white/60">
       <div class="flex items-center gap-4">
         <img
           :src="`${baseUrl}base/miaomiao.svg`"
@@ -41,7 +41,7 @@ const socialLinks = [
         </div>
       </div>
 
-      <div class="mt-4 flex items-center justify-between border-t border-gray-200 pt-4">
+      <div class="mt-4 flex items-center justify-between border-t border-white/60 pt-4">
         <div class="flex items-center gap-1 text-sm text-gray-500">
           <Icon icon="tabler-clock-up" />
           <span>{{ dayjs(now).format('YYYY-MM-DD HH:mm:ss') }}</span>
@@ -52,7 +52,7 @@ const socialLinks = [
             :key="link.name"
             :href="link.url"
             target="_blank"
-            class="group relative flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1 shadow-sm transition-all duration-300 hover:bg-gray-50 hover:shadow-md"
+            class="group relative flex items-center gap-1.5 rounded-lg bg-white/60 px-2.5 py-1 ring-1 ring-white/70 transition-all duration-300 hover:bg-white/85 hover:shadow-md"
           >
             <Icon
               :icon="link.icon"

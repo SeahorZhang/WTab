@@ -1,4 +1,4 @@
-import { baseLayout, layoutConfig as _layoutConfig, type Widget, appConfig } from '../config'
+import { baseLayout, layoutConfig as _layoutConfig, resolveIconUrl, type Widget, appConfig } from '../config'
 import type { ContextmenuTs, pageTypeTs } from '@/types'
 
 export const layout = ref()
@@ -66,13 +66,35 @@ export function saveLayout(icons: Widget[]) {
 }
 
 /**
+ * 把历史数据里的远程图标地址回迁为本地路径
+ *
+ * 仅在确实发生替换时回写 localStorage，避免每次启动都做无意义的写入。
+ */
+function migrateLegacyIcons(icons: Widget[]): Widget[] {
+  let changed = false
+  const next = icons.map((item) => {
+    const resolved = resolveIconUrl(item.icon)
+    if (resolved !== item.icon) {
+      changed = true
+      return { ...item, icon: resolved }
+    }
+    return item
+  })
+
+  if (changed) {
+    saveToStorage(LS_KEYS.LAYOUT, next)
+  }
+  return next
+}
+
+/**
  * 初始化布局
  */
 export function initLayout() {
   const data = localStorage.getItem(LS_KEYS.LAYOUT) || null
   if (data) {
     try {
-      layout.value = JSON.parse(data) as Widget[]
+      layout.value = migrateLegacyIcons(JSON.parse(data) as Widget[])
     } catch {
       localStorage.removeItem(LS_KEYS.LAYOUT)
     }

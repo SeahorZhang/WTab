@@ -17,7 +17,7 @@ watch(modelValue,(bl)=>{
       :initial="{ opacity: 0 }"
       :animate="{ opacity: 1 }"
       :exit="{ opacity: 0 }"
-      class="fixed inset-0 z-50 flex items-center justify-center backdrop-blur-lg"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/25 backdrop-blur-xl"
     >
     </motion.div>
     <motion.div

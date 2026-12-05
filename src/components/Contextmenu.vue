@@ -124,7 +124,7 @@ const model: ContextmenuItems = {
           top: y ? `${y}px` : undefined,
         }"
         @contextmenu.prevent
-        class="p-2 min-w-44 shadow border-gray-200 rounded-xl bg-white select-none z-50 origin-top text-sm"
+        class="glass-menu z-50 min-w-44 origin-top rounded-xl p-2 text-sm select-none"
       >
         <li v-for="(menuList, i) in model[contextmenuType]" :key="i" class="space-y-0.5">
           <div
@@ -132,7 +132,7 @@ const model: ContextmenuItems = {
             :key="j"
             :class="item.class"
             @click="handleClick(item)"
-            class="h-10 px-3 hover:bg-gray-200 rounded-lg flex items-center transition-colors cursor-pointer"
+            class="flex h-10 cursor-pointer items-center rounded-lg px-3 transition-colors hover:bg-white/60"
           >
           <Icon :icon="item.icon" class="mr-1.5 text-lg"/>
             {{ item.label }}

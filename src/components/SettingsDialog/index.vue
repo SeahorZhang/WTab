@@ -12,15 +12,15 @@ const currentPage = shallowRef(menus[0] || { title: '关于', type: 'about', com
 <template>
   <Dialog>
     <div
-      class="mx-10 flex h-150 w-250 divide-x divide-gray-200 overflow-hidden rounded-xl bg-white shadow-xl"
+      class="glass-strong mx-10 flex h-150 w-250 divide-x divide-white/50 overflow-hidden rounded-2xl"
     >
       <div class="basis-2/7 space-y-2 overflow-y-auto px-4 py-6">
         <div
           v-for="(item, i) in menus"
           :key="i"
           @click="currentPage.type = item.type"
-          :class="{ 'bg-gray-200': currentPage?.type === item.type }"
-          class="flex cursor-pointer items-center rounded-xl h-10 px-4 hover:bg-gray-200"
+          :class="{ 'bg-white/70': currentPage?.type === item.type }"
+          class="flex h-10 cursor-pointer items-center rounded-xl px-4 transition-colors hover:bg-white/55"
         >
           <span>{{ item.title }}</span>
           <div class="flex-1"></div>
@@ -33,7 +33,7 @@ const currentPage = shallowRef(menus[0] || { title: '关于', type: 'about', com
             {{ currentPage.title }}
           </h3>
           <Icon
-            class="h-8 cursor-pointer rounded px-3 text-lg text-gray-600 transition hover:bg-gray-100"
+            class="h-8 cursor-pointer rounded-lg px-3 text-lg text-gray-600 transition hover:bg-white/60"
             icon="tabler:x"
             @click="$emit('update:modelValue', false)"
           />

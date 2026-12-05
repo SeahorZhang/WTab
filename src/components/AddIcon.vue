@@ -59,12 +59,12 @@ function handleOpen(){
 
 <template>
   <Dialog @close="closed" @open="handleOpen">
-    <div class="mx-10 flex h-150 w-162 flex-col overflow-hidden rounded-xl bg-white shadow-xl">
+    <div class="glass-strong mx-10 flex h-150 w-162 flex-col overflow-hidden rounded-2xl">
       <div class="flex-1">
         <div class="flex h-14 items-center justify-between pr-2 pl-6">
           <h3 class="text-lg leading-6 font-medium text-gray-900">{{ widgetData.id ? '编辑图标' : '添加图标' }}</h3>
           <Icon
-            class="h-8 cursor-pointer rounded px-3 text-lg text-gray-600 transition hover:bg-gray-100"
+            class="h-8 cursor-pointer rounded-lg px-3 text-lg text-gray-600 transition hover:bg-white/60"
             icon="tabler:x"
             @click="$emit('update:modelValue', false)"
           />
@@ -77,7 +77,7 @@ function handleOpen(){
               id="url"
               v-model="widgetData.url"
               placeholder="请输入网址"
-              class="rounded-lg border border-white bg-gray-100 px-4 py-2 text-sm outline-none"
+              class="rounded-lg bg-white/55 px-4 py-2 text-sm ring-1 ring-white/70 outline-none transition focus:bg-white/80 focus:ring-primary/50"
             />
           </div>
 
@@ -88,7 +88,7 @@ function handleOpen(){
               id="name"
               v-model="widgetData.name"
               placeholder="请输入标题"
-              class="rounded-lg border border-white bg-gray-100 px-4 py-2 text-sm outline-none"
+              class="rounded-lg bg-white/55 px-4 py-2 text-sm ring-1 ring-white/70 outline-none transition focus:bg-white/80 focus:ring-primary/50"
             />
           </div>
 
@@ -99,7 +99,7 @@ function handleOpen(){
               id="icon"
               v-model="widgetData.icon"
               placeholder="请输入图标地址"
-              class="rounded-lg border border-white bg-gray-100 px-4 py-2 text-sm outline-none"
+              class="rounded-lg bg-white/55 px-4 py-2 text-sm ring-1 ring-white/70 outline-none transition focus:bg-white/80 focus:ring-primary/50"
             />
           </div>
         </div>
@@ -108,7 +108,7 @@ function handleOpen(){
       <div class="flex items-center gap-4 px-8 pb-6">
         <div class="flex-1"></div>
         <button
-          class="h-8 cursor-pointer rounded-md border border-[#d9d9d9] px-3.75 text-sm select-none"
+          class="h-8 cursor-pointer rounded-md bg-white/55 px-3.75 text-sm ring-1 ring-white/70 transition select-none hover:bg-white/75"
           @click="$emit('update:modelValue', false)"
         >
           关 闭
